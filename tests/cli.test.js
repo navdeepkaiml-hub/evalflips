@@ -25,6 +25,16 @@ test('returns 1 only when an explicit policy fails',()=>{
   assert.equal(r.status,1);
   assert.equal(JSON.parse(r.stdout).gateFailures.length,1);
 });
+test('near break-even, reports show the sign that decided the gain gate',()=>{
+  const pass=compare('--require-gain','--shift','8.57');
+  assert.equal(pass.status,0);
+  assert.match(pass.stdout,/Worst change \+0\.0005 pp at up to 8\.57%/);
+  assert.match(pass.stdout,/About 8\.5714%/);
+  const fail=compare('--require-gain','--shift','8.572','--format','md');
+  assert.equal(fail.status,1);
+  assert.match(fail.stdout,/8\.572%.*-0\.0002 pp/);
+  assert.match(fail.stdout,/about 8\.5714%/);
+});
 test('rejects invalid CLI usage and file errors',()=>{
   for (const args of [['--shift','120'],['--shift',''],['--format','csv'],['--max-regressions','2.5'],['--details'],['--bad']]) {
     assert.equal(compare(...args).status,2);

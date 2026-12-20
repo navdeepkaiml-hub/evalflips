@@ -182,24 +182,45 @@
     return {paired: r.total, baselineOnly: r.onlyLeft.length, candidateOnly: r.onlyRight.length,
       groups: r.groups.length, traffic: {budget, used, worstDelta: delta, breakEven}};
   }
-  const pct = n => (n * 100).toFixed(2) + '%';
-  const pp = n => (n > 0 ? '+' : '') + (n * 100).toFixed(2) + ' pp';
+  // Keep a nonzero change visible even when it is below one display unit.
+  function percentNumber(n, compact, digits = 2) {
+    const value = n * 100;
+    if (value !== 0 && Math.abs(value) < .01) return String(Number(value.toPrecision(digits)));
+    if (Math.abs(value) > 99.99 && Math.abs(value) < 100) digits = Math.max(digits, 4);
+    const rounded = value.toFixed(digits);
+    return compact || digits > 2 ? String(Number(rounded)) : rounded;
+  }
+  const pct = (n, compact = false) => percentNumber(n, compact) + '%';
+  const pp = (n, compact = false) => (n > 0 ? '+' : '') + percentNumber(n, compact) + ' pp';
+
+  // Distinguish close pass rates and a traffic budget near its break-even point.
+  function ratePair(a, b, compact = false) {
+    if (b === null) return [pct(a, compact), null];
+    let left = pct(a, compact), right = pct(b, compact);
+    for (let digits = 4; a !== b && left === right && digits <= 12; digits += 2) {
+      left = percentNumber(a, true, digits) + '%';
+      right = percentNumber(b, true, digits) + '%';
+    }
+    return [left, right];
+  }
   const pvalue = p => p < .0001 ? '<0.0001' : p.toFixed(4);
   function markdown(report, budget, sample = false) {
     const {paired:t, baselineOnly:a, candidateOnly:b, groups, traffic:s} = summary(report, budget);
+    const [before, after] = ratePair(t.before, t.after);
+    const [shift, threshold] = ratePair(budget, s.breakEven);
     return [
       '## EvalFlips' + (sample ? ' · synthetic demo' : '') + ' · ' + t.n + ' paired cases',
-      '', 'Pass rate **' + pct(t.before) + ' to ' + pct(t.after) + '** (' + pp(t.delta) + ').',
+      '', 'Pass rate **' + before + ' to ' + after + '** (' + pp(t.delta) + ').',
       '', '| Regressed | Fixed | Stayed passing | Stayed failing |', '| ---: | ---: | ---: | ---: |',
       '| ' + [t.regressed,t.fixed,t.kept,t.failed].join(' | ') + ' |', '',
       'Negative flip rate ' + pct(t.negativeFlipRate) + '. Two-sided exact McNemar p ' + pvalue(t.p) + '.',
       'Excluded ' + a + ' baseline-only and ' + b + ' candidate-only cases.',
       '', groups < 2 ? 'Traffic stress needs at least two groups.' :
-        'Worst change with up to ' + pct(budget) + ' traffic reassigned across ' + groups + ' groups is **' + pp(s.worstDelta) + '**. ' +
-        (s.breakEven === null ? 'Every observed group improved.' : s.breakEven === 0 ? 'No initial gain.' : 'Minimum shift to erase the gain is about ' + pct(s.breakEven) + '.') +
+        'Worst change with up to ' + shift + ' traffic reassigned across ' + groups + ' groups is **' + pp(s.worstDelta) + '**. ' +
+        (s.breakEven === null ? 'Every observed group improved.' : s.breakEven === 0 ? 'No initial gain.' : 'Minimum shift to erase the gain is about ' + threshold + '.') +
         ' Assumes fixed pass rates within groups. This scenario is not a forecast.',
       '', '[EvalFlips](https://github.com/navdeepkaiml-hub/evalflips) · Aggregate counts and rates only.'
     ].join('\n');
   }
-  return {parse, compare, mcnemar, stress, summary, markdown, outcomes, MAX_BYTES, pct, pp, pvalue};
+  return {parse, compare, mcnemar, stress, summary, markdown, outcomes, MAX_BYTES, pct, pp, ratePair, pvalue};
 });

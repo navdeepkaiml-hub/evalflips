@@ -9,6 +9,22 @@ const pair = (a,b,opts) => E.compare(E.parse(a),E.parse(b),opts);
 const approx = (a,b,tol=1e-10) => assert.ok(Math.abs(a-b)<tol, a+' != '+b);
 const raw = (id,passed=true,fields={}) => JSON.stringify({id,passed,...fields});
 
+test('one flip in 50,000 remains visible in reports and compact browser labels', () => {
+  const flip = 1/50000;
+  for (const compact of [true,false]) {
+    assert.equal(E.pp(-flip,compact),'-0.002 pp');
+    assert.equal(E.pp(flip,compact),'+0.002 pp');
+    assert.equal(E.pct(flip,compact),'0.002%');
+    assert.equal(E.pct(1-flip,compact),'99.998%');
+  }
+  assert.deepEqual(E.ratePair(.5,.5-flip,true),['50%','49.998%']);
+  assert.deepEqual(E.ratePair(.5,null),['50.00%',null]);
+  assert.equal(E.pp(0),'0.00 pp');
+  assert.equal(E.pp(0,true),'0 pp');
+  assert.equal(E.pct(1),'100.00%');
+  assert.equal(E.pp(-.005,true),'-0.5 pp');
+});
+
 test('the committed examples reproduce the browser demo', () => {
   const files = ['baseline.csv','candidate.jsonl'].map(f=>fs.readFileSync(path.join(__dirname,'../examples',f),'utf8'));
   assert.deepEqual(files,demo());

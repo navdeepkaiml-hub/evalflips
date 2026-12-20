@@ -7,8 +7,8 @@
   const pageSize = 12;
   const digitPixels = new Map();
   let report, source, selected, page, visible;
-  const format = n => Number((n*100).toFixed(2)) + '%';
-  const points = n => (n>0 ? '+' : '') + Number((n*100).toFixed(2)) + ' pp';
+  const format = n => E.pct(n, true);
+  const points = n => E.pp(n, true);
   const groupName = g => g || '(ungrouped)';
   const budget = () => +$('budget').value / 100;
   function node(tag, value, css) {
@@ -70,7 +70,7 @@
     $('insight').replaceChildren();
     if (s.breakEven === null) $('insight').textContent = 'Every observed group improved. Reweighting these groups alone cannot erase the gain.';
     else if (s.breakEven === 0) $('insight').textContent = 'There is no overall gain to erase. Move the slider to test how much the gap could widen.';
-    else $('insight').append('Shifting about ',node('b',format(s.breakEven)+' of traffic'),' between groups could erase the gain.');
+    else $('insight').append('Shifting about ',node('b',E.ratePair(s.budget,s.breakEven,true)[1]+' of traffic'),' between groups could erase the gain.');
     $('mix').replaceChildren();
     for (const g of s.mix) {
       const row = node('tr');
@@ -91,8 +91,9 @@
       '. ' + t.regressed + (t.regressed===1 ? ' case regressed' : ' cases regressed') + ' and ' + t.fixed + (t.fixed===1 ? ' was fixed.' : ' were fixed.');
     $('excluded').hidden = !(report.onlyLeft.length + report.onlyRight.length);
     $('excluded').textContent = 'Only matched cases count. Excluded ' + report.onlyLeft.length+' baseline-only and '+report.onlyRight.length+' candidate-only cases.';
-    $('before').textContent = format(t.before);
-    $('after').textContent = format(t.after);
+    const [before,after] = E.ratePair(t.before,t.after,true);
+    $('before').textContent = before;
+    $('after').textContent = after;
     $('delta').textContent = points(t.delta);
     $('delta').className = tone(t.delta);
     $('matched').textContent = t.n.toLocaleString('en-US') + (t.n===1?' paired case':' paired cases');
@@ -247,13 +248,13 @@
     const c = node('canvas');
     c.width=1200; c.height=630;
     const ctx=c.getContext('2d'), t=report.total, s=E.stress(report,budget());
-    const write=(str,x,y,size,color='#161934',weight=600)=>{
-      ctx.fillStyle=color;ctx.font=weight+' '+size+'px Arial, sans-serif';ctx.fillText(str,x,y);
+    const write=(str,x,y,size,color='#161934',weight=600,maxWidth=1135-x)=>{
+      ctx.fillStyle=color;ctx.font=weight+' '+size+'px Arial, sans-serif';ctx.fillText(str,x,y,maxWidth);
     };
     ctx.fillStyle='#f3f4ff';ctx.fillRect(0,0,1200,630);
     write('EvalFlips',65,83,42,'#493ae5',700);
     write(source==='demo'?'SYNTHETIC DEMO':source==='digits'?'DIGITS · 5-NN VS SVC':'PAIRED EVALUATION',65,141,22,'#535876');
-    write(format(t.before)+' to '+format(t.after),65,242,84);
+    write(E.ratePair(t.before,t.after,true).join(' to '),65,242,84,undefined,600,715);
     write(points(t.delta),810,239,50,'#493ae5');
     let x=66;
     for(const k of E.outcomes) {

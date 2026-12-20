@@ -71,6 +71,18 @@ const fs = require('node:fs/promises');
     await click('compare');
     await loc('upload').waitFor({state:'hidden'});
     assert.equal(await value('showing'),'7 of 100 cases');
+    // A single regression at the row limit must remain visible on a small screen.
+    const rows = 'id,passed\n' + Array.from({length:50000},(_,i)=>i+',1').join('\n');
+    const csv = text => ({name:'run.csv',mimeType:'text/csv',buffer:Buffer.from(text)});
+    await click('open');
+    await loc('left').setInputFiles(csv(rows));
+    await loc('right').setInputFiles(csv(rows.slice(0,-1)+'0'));
+    await click('compare');
+    await loc('upload').waitFor({state:'hidden'});
+    assert.equal(await value('before'),'100%');
+    assert.equal(await value('after'),'99.998%');
+    assert.equal(await value('delta'),'-0.002 pp');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.goto(pathToFileURL(path.resolve('docs/challenge.html')).href);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:'out/challenge.png',fullPage:true});

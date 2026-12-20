@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('node:fs');
 const { parseArgs } = require('node:util');
-const {parse, compare, stress, summary, markdown, MAX_BYTES, pp, pct, pvalue} = require('./docs/engine.js');
+const {parse, compare, stress, summary, markdown, MAX_BYTES, pp, pct, ratePair, pvalue} = require('./docs/engine.js');
 
 const help = `EvalFlips · compare paired evaluations
 Usage: node cli.js BASELINE CANDIDATE [options]
@@ -53,16 +53,18 @@ function main(args) {
     console.log(markdown(r,budget));
     if (reasons.length) console.log('\n**Gate failed** — ' + reasons.join(' '));
   } else {
+    const [before, after] = ratePair(t.before, t.after);
+    const [shift, threshold] = ratePair(budget, s.breakEven);
     console.log([
       'EvalFlips   ' + t.n + ' matched cases   ' + r.groups.length + ' groups',
-      'Pass rate   ' + pct(t.before) + ' to ' + pct(t.after) + ' (' + pp(t.delta) + ')',
+      'Pass rate   ' + before + ' to ' + after + ' (' + pp(t.delta) + ')',
       'Outcomes    ' + t.regressed + ' regressed, ' + t.fixed + ' fixed, ' + t.kept + ' kept passing, ' + t.failed + ' kept failing',
       'Paired      Negative flip rate ' + pct(t.negativeFlipRate) + '   Exact McNemar p ' + pvalue(t.p),
       'Excluded    ' + r.onlyLeft.length + ' baseline only, ' + r.onlyRight.length + ' candidate only',
       r.groups.length < 2 ? 'Traffic     Add a group column with at least two groups to stress the mix.' :
-        'Traffic     Worst change ' + pp(s.delta) + ' at up to ' + pct(budget) + ' reassigned (fixed group rates)',
+        'Traffic     Worst change ' + pp(s.delta) + ' at up to ' + shift + ' reassigned (fixed group rates)',
       r.groups.length < 2 ? '' : s.breakEven === null ? '            All groups improved.' :
-        s.breakEven === 0 ? '            No initial gain.' : '            About ' + pct(s.breakEven) + ' reassigned can erase the gain.',
+        s.breakEven === 0 ? '            No initial gain.' : '            About ' + threshold + ' reassigned can erase the gain.',
       ...reasons.map(msg => 'Gate failed ' + msg)
     ].filter(Boolean).join('\n'));
   }
