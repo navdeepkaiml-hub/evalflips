@@ -71,6 +71,21 @@ const fs = require('node:fs/promises');
     await click('compare');
     await loc('upload').waitFor({state:'hidden'});
     assert.equal(await value('showing'),'7 of 100 cases');
+    await page.goto(pathToFileURL(path.resolve('docs/challenge.html')).href);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:'out/challenge.png',fullPage:true});
+    for(const n of [8,9,9,0,4,8]) {
+      await page.keyboard.press(String(n));
+      assert.match(await value('feedback'),/Correct/);
+      await click('advance');
+    }
+    assert.match(await value('result'),/6 of 6/);
+    assert.equal(await page.locator('#picks tr').count(),6);
+    await page.evaluate(()=>Promise.all(Array.from(document.querySelectorAll('#picks img'),img=>img.decode())));
+    await click('again');
+    assert.equal(await value('score'),'0 correct');
+    await page.locator('#keys button').first().click();
+    assert.match(await value('feedback'),/picked 1/);
     assert.deepEqual(issues,[]);
     console.log('Browser checks passed: offline use, six widths, filters, paging, digits, validation, exports and file import.');
   } finally {await browser.close();}

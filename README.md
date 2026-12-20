@@ -16,6 +16,8 @@ EvalFlips compares two sets of graded AI outputs. It shows which cases went from
 3. Choose **Try real data**. On 540 held-out handwritten digits, a support vector classifier fixed three mistakes and introduced two. Open D-1573 to see a zero it classified as a four. [Reproduce the experiment](METHOD.md#reproduce-the-handwritten-digit-comparison).
 4. Choose **Compare files** to use your own results. The example data is replaced in memory. Export an aggregate Markdown summary, JSON or PNG for your pull request.
 
+**Try the six-digit challenge.** [Can you read the six handwritten digits where the classifiers disagreed?](https://navdeepkaiml-hub.github.io/evalflips/challenge.html) Guess first, then see the predictions and the ground truth.
+
 <details>
 <summary>See the dashboard and case explorer</summary>
 

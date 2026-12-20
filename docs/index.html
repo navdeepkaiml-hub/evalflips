@@ -10,6 +10,7 @@
 <meta property="og:title" content="EvalFlips · Your score went up. What broke?">
 <meta property="og:description" content="Find hidden AI regressions and stress-test traffic changes in your browser. Open source, no account or model calls.">
 <meta property="og:image" content="https://navdeepkaiml-hub.github.io/evalflips/preview.png">
+<link rel="canonical" href="https://navdeepkaiml-hub.github.io/evalflips/">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="engine.js"></script>
@@ -85,7 +86,7 @@
     <div class="pagination"><button class="btn" id="prev">Previous</button><span id="page"></span><button class="btn" id="next">Next</button></div>
   </section>
   <p id="credit" class="sub" hidden>Digit images and labels adapted from Alpaydin &amp; Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">UCI Optical Recognition of Handwritten Digits</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Predictions from a single stratified split. <a href="https://github.com/navdeepkaiml-hub/evalflips/blob/main/METHOD.md">Reproduce the experiment</a>.</p>
-  <footer><span>Runs in this browser. Files stay on your device.</span><span><button id="reset" class="link">Reload demo</button> · <a href="https://github.com/navdeepkaiml-hub/evalflips#readme">CLI &amp; source</a> · MIT</span></footer>
+  <footer><span>Runs in this browser. Files stay on your device.</span><span><a href="./challenge.html">Six-digit challenge</a> · <button id="reset" class="link">Reload demo</button> · <a href="https://github.com/navdeepkaiml-hub/evalflips#readme">CLI &amp; source</a> · MIT</span></footer>
 </main>
 
 <dialog id="upload" aria-labelledby="upload-title">
@@ -117,6 +118,7 @@ B2,false,Refunds</pre>
 
 <dialog id="guide" aria-labelledby="guide-title">
   <div class="heading"><h2 id="guide-title">How EvalFlips works</h2><button class="close" aria-label="Close">×</button></div>
+  <p><a href="./challenge.html">Take the six-digit challenge</a> to see how two classifiers can disagree.</p>
   <h3>Start with two graded runs</h3>
   <p>EvalFlips matches each test by ID. A regression is a pass that became a fail. A fix is a fail that became a pass. The ribbons show how many cases followed each path. Choose an outcome to see its cases below.</p>
   <h3>Separate gains from regressions</h3>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Can you read the six digits two classifiers disagreed on? · EvalFlips</title>
+<meta name="description" content="Read six handwritten digits, then compare your guesses to two classifiers. See how higher test accuracy can hide new mistakes in this free, open-source example.">
+<meta property="og:title" content="Six digits. Two classifiers. Can you read them?">
+<meta property="og:description" content="Try the six handwritten digits two models disagreed on, then inspect the mistakes.">
+<meta property="og:image" content="https://navdeepkaiml-hub.github.io/evalflips/challenge.png">
+<link rel="canonical" href="https://navdeepkaiml-hub.github.io/evalflips/challenge.html">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="challenge.css">
+<script defer src="digits.js"></script>
+<script defer src="challenge.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="./index.html"><img src="logo.svg" width="35" height="35" alt="">EvalFlips</a>
+<div class="navlinks"><a class="link" href="./index.html#digits">Full results</a><a class="link" href="https://github.com/navdeepkaiml-hub/evalflips">GitHub</a></div>
+</nav></header>
+<main class="story wrap">
+  <h1>Two classifiers disagreed on six digits. Can you read them?</h1>
+  <p class="lead">The models saw 540 images. Try the six where they gave different answers. Your guesses stay in this tab.</p>
+  <noscript>Enable JavaScript to try the six images. You can read the experiment below without it.</noscript>
+  <section class="card" id="play" aria-label="Read six handwritten digits">
+    <div class="heading"><h2 id="progress" aria-live="polite">Digit 1 of 6</h2><span id="score">0 correct</span></div>
+    <div id="round">
+      <div id="picture"></div>
+      <div id="controls">
+        <p id="question">Which number do you see?</p>
+        <div id="keys" role="group" aria-labelledby="question"></div>
+        <p class="sub" id="keyboard">Choose a number or press 0–9.</p>
+        <div id="answer" hidden>
+          <p id="feedback" aria-live="polite"></p>
+          <p id="models"></p>
+          <button id="advance" class="btn primary">Next digit</button>
+        </div>
+      </div>
+    </div>
+    <div id="finish" hidden>
+      <p id="result" role="status"></p>
+      <div class="scroll"><table class="mix"><thead><tr><th>Image</th><th>Label</th><th>You</th><th>5-NN</th><th>SVC</th></tr></thead><tbody id="picks"></tbody></table></div>
+      <p class="sub">These six images were selected because the models disagreed. This score only describes this set.</p>
+      <div class="actions"><button id="again" class="btn">Play again</button><button id="share" class="btn primary">Copy challenge link</button></div>
+      <p id="notice" role="status"></p>
+    </div>
+  </section>
+  <article>
+    <h2>How a higher score hid two mistakes</h2>
+    <p>We trained a five-nearest-neighbors classifier (5-NN) and a support vector classifier (SVC) on the same handwritten digits. On the held-out images, 5-NN got <strong>533 of 540</strong> right. The SVC got <strong>534</strong>.</p>
+    <p>That extra point hides six different decisions. The SVC fixed three errors and missed two digits that 5-NN had recognized. On one more image, both models were wrong in different ways. The other 534 predictions were identical.</p>
+    <p>With only five changes in correctness, the exact paired test gives p = 1. This experiment illustrates how to inspect regressions. It cannot establish that one classifier is better.</p>
+    <div class="actions"><a href="./index.html#digits" class="btn primary">Inspect all 540 cases</a><a href="https://github.com/navdeepkaiml-hub/evalflips/blob/main/METHOD.md" class="btn">Reproduce the experiment</a></div>
+  </article>
+  <footer><p>Images and labels adapted from Alpaydin &amp; Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">UCI Optical Recognition of Handwritten Digits</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The 8×8 pixel values are enlarged here. See the <a href="https://github.com/navdeepkaiml-hub/evalflips">MIT-licensed source</a>.</p></footer>
+</main>
+</body></html>
