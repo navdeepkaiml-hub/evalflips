@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">EvalFlips</title>
+<desc id="desc">Synthetic demo. The pass rate rose from 82 to 85 percent. Seven cases regressed and ten were fixed.</desc>
+<defs>
+ <linearGradient id="band"><stop stop-color="#b3a9ff"/><stop offset=".5" stop-color="#d4d1ff"/><stop offset="1" stop-color="#a59afc"/></linearGradient>
+</defs>
+<rect width="1200" height="630" rx="0" fill="#191837"/>
+<g fill="#fff" font-family="DejaVu Sans,sans-serif">
+ <rect x="60" y="52" width="54" height="54" rx="15" fill="#6756fc"/>
+ <path d="M72 69h4c11 0 11 20 22 20h4" stroke="#b4b3ff" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <path d="M72 89h4c11 0 11-20 22-20h4" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <text x="130" y="92" font-size="39" font-weight="700" letter-spacing="-1.5">EvalFlips</text>
+ <text x="1140" y="88" text-anchor="end" font-size="22" fill="#c3c4ed">Open source  /  Browser + CLI</text>
+ <text x="60" y="207" font-size="61" font-weight="700" letter-spacing="-3">Your score went up. What broke?</text>
+ <rect x="60" y="256" width="1080" height="308" rx="25" fill="#fff"/>
+ <g fill="#191837" font-weight="bold">
+  <text x="100" y="336" font-size="50">82%</text>
+  <text x="1100" y="336" text-anchor="end" font-size="50">85%</text>
+  <text x="600" y="326" text-anchor="middle" font-size="28" fill="#4d46ac">+3 percentage points</text>
+  <path d="M100 364H1100V439H100Z" fill="url(#band)"/>
+  <path d="M100 439 C600 439 600 470 1100 470v7 C600 477 600 446 100 446Z" fill="#f46770"/>
+  <path d="M100 467 C600 467 600 439 1100 439v10 C600 449 600 477 100 477Z" fill="#14b996"/>
+  <path d="M100 477H1100V485H100Z" fill="#bdc3d9"/>
+  <text x="100" y="535" font-size="25" fill="#bb3644">7 regressions</text>
+  <text x="422" y="535" font-size="25" fill="#087259">10 fixes</text>
+  <text x="1100" y="535" text-anchor="end" font-weight="400" font-size="23" fill="#565971">100 synthetic cases</text>
+ </g>
+</g></svg>

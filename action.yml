@@ -1,0 +1,44 @@
+name: EvalFlips
+description: Compare paired evaluations, write aggregate results and fail on explicit regression limits.
+inputs:
+  baseline:
+    description: Path to the graded baseline file
+    required: true
+  candidate:
+    description: Path to the graded candidate file
+    required: true
+  max-regressions:
+    description: Optional maximum number of pass-to-fail changes
+    required: false
+    default: ''
+  shift:
+    description: Maximum share of requests to reassign, in percent
+    required: false
+    default: '10'
+  require-gain:
+    description: Require a positive worst-case change at this traffic shift
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Compare graded cases
+      shell: bash
+      env:
+        EF_BASELINE: ${{ inputs.baseline }}
+        EF_CANDIDATE: ${{ inputs.candidate }}
+        EF_LIMIT: ${{ inputs.max-regressions }}
+        EF_SHIFT: ${{ inputs.shift }}
+        EF_GAIN: ${{ inputs.require-gain }}
+      run: |
+        set -euo pipefail
+        options=(--format md --shift "$EF_SHIFT")
+        if [[ -n "$EF_LIMIT" ]]; then
+          options+=(--max-regressions "$EF_LIMIT")
+        fi
+        case "$EF_GAIN" in
+          true) options+=(--require-gain) ;;
+          false) ;;
+          *) echo 'require-gain must be true or false' >&2; exit 2 ;;
+        esac
+        node "$GITHUB_ACTION_PATH/cli.js" "${options[@]}" -- "$EF_BASELINE" "$EF_CANDIDATE" | tee -a "$GITHUB_STEP_SUMMARY"

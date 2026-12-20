@@ -36,3 +36,30 @@ jobs:
           name: browser-previews
           path: out/*.png
           retention-days: 3
+  action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: ./
+        with:
+          baseline: examples/baseline.csv
+          candidate: examples/candidate.jsonl
+          max-regressions: '7'
+          shift: '8'
+          require-gain: 'true'
+      - id: expected-failure
+        continue-on-error: true
+        uses: ./
+        with:
+          baseline: examples/baseline.csv
+          candidate: examples/candidate.jsonl
+          max-regressions: '0'
+      - name: Check that the zero-regression policy blocked the example
+        if: steps.expected-failure.outcome != 'failure'
+        run: exit 1
