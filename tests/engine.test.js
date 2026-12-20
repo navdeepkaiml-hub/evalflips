@@ -112,3 +112,11 @@ test('the aggregate formats omit private values',()=>{
   const r=pair(a,a);
   assert.doesNotMatch(JSON.stringify(E.summary(r,.5))+E.markdown(r,.5),/not-for-export|hidden-/);
 });
+test('digits experiment reproduces all paired changes',()=>{
+  require('../docs/digits.js');
+  const r = pair(...[2,3].map(c=>JSON.stringify(globalThis.digitData.map(d=>({id:d[0],group:'Digit '+d[1],passed:d[1]===d[c]})))));
+  assert.deepEqual(E.outcomes.map(k=>r.total[k]),[2,3,531,4]);
+  assert.deepEqual(r.rows.filter(x=>x.status==='regressed').map(x=>x.id),['1573','1660']);
+  assert.equal(r.total.p,1);
+  approx(E.stress(r,.1).breakEven,(1/540)/(2/52+1/54));
+});

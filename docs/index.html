@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>EvalFlips · Compare AI evals and catch hidden regressions</title>
+<meta name="description" content="Compare two AI eval runs by case ID. Find regressions, inspect fixed cases and see how a traffic shift could erase an accuracy gain. Works offline with CSV, JSON and JSONL.">
+<meta property="og:title" content="EvalFlips · Your score went up. What broke?">
+<meta property="og:description" content="Find hidden AI regressions and stress-test traffic changes in your browser. Open source, no account or model calls.">
+<meta property="og:image" content="https://navdeepkaiml-hub.github.io/evalflips/preview.png">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="digits.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="./index.html"><img src="logo.svg" width="35" height="35" alt="">EvalFlips</a>
+  <div class="navlinks">
+    <button class="link" id="how">How it works</button>
+    <a class="link" href="https://github.com/navdeepkaiml-hub/evalflips" rel="noopener noreferrer" target="_blank">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.12-3.05 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.76.12 3.05a4.5 4.5 0 0 1 1.19 3.1c0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.06.78 2.14v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+      GitHub</a>
+  </div>
+</nav></header>
+<main id="main" class="wrap">
+  <div class="intro">
+    <div><div class="eyebrow"><span class="sample" id="source">Synthetic demo</span><span id="context">Support ticket routing</span><button id="switch" class="link">Try real data</button></div>
+    <h1>What changed between runs?</h1>
+    <p id="headline" aria-live="polite">Compare pass rates, inspect regressions and test a different traffic mix.</p></div>
+    <div class="tools">
+    <button id="export" class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export</button>
+    <button id="open" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3ZM12 11v6m-3-3h6"/></svg>Compare files</button>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to run the comparison locally or use the Node CLI.</noscript>
+  <div id="excluded" hidden class="notice"></div>
+  <section class="dashboard" aria-label="Comparison overview">
+    <article class="card overview">
+      <div class="heading"><h2>Pass rate</h2><span id="matched" class="sub"></span></div>
+      <div class="scores">
+        <div><span class="label">Baseline</span><strong id="before"></strong></div>
+        <b id="delta"></b>
+        <div><span class="label">Candidate</span><strong id="after"></strong></div>
+      </div>
+      <svg id="flow" viewBox="0 0 600 156" preserveAspectRatio="none" role="img" aria-label="Pass and fail transitions"></svg>
+      <div class="legend" id="legend"></div>
+      <div class="footstats">
+        <span>Negative flip rate <b id="nfr"></b></span>
+        <button class="link" id="stats">McNemar p <b id="pval"></b> <span class="info" aria-hidden="true">i</span></button>
+      </div>
+    </article>
+    <article class="card risk">
+      <div class="heading"><h2>Traffic stress test</h2><button class="link info" id="math" aria-label="Explain the traffic calculation">i</button></div>
+      <div id="stressContent">
+        <p id="insight"></p>
+        <div class="stress-result"><span>Worst pass-rate change</span><strong id="worst" aria-live="polite"></strong></div>
+        <div class="shift">
+          <div class="heading"><label for="budget">Traffic shifted</label><output id="percent" for="budget"></output></div>
+          <input id="budget" type="range" min="0" max="100" step="0.1" value="10">
+          <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+        </div>
+        <div id="mixWrap"><table class="mix"><thead><tr><th>Group</th><th>Original</th><th>Stress</th><th>Score Δ</th></tr></thead><tbody id="mix"></tbody></table></div>
+        <p id="assumption" class="sub"></p>
+      </div>
+      <div id="nogroups" hidden><p>Add a <code>group</code> column with two or more distinct groups to test how the result changes with traffic.</p><button class="btn" id="loadGrouped">Load grouped demo</button></div>
+    </article>
+  </section>
+  <section id="cases" class="card">
+    <div class="heading"><h2>Case explorer</h2><span class="sub" id="showing" aria-live="polite"></span></div>
+    <div class="filters">
+      <div id="tabs" class="tabs" role="group" aria-label="Filter by outcome"></div>
+      <div class="searchbox">
+        <select id="group" aria-label="Filter by group"></select>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="query" aria-label="Search cases" placeholder="Search cases"></label>
+      </div>
+    </div>
+    <div id="rows"></div>
+    <div class="pagination"><button class="btn" id="prev">Previous</button><span id="page"></span><button class="btn" id="next">Next</button></div>
+  </section>
+  <p id="credit" class="sub" hidden>Digit images and labels adapted from Alpaydin &amp; Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">UCI Optical Recognition of Handwritten Digits</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Predictions from a single stratified split. <a href="https://github.com/navdeepkaiml-hub/evalflips/blob/main/METHOD.md">Reproduce the experiment</a>.</p>
+  <footer><span>Runs in this browser. Files stay on your device.</span><span><button id="reset" class="link">Reload demo</button> · <a href="https://github.com/navdeepkaiml-hub/evalflips#readme">CLI &amp; source</a> · MIT</span></footer>
+</main>
+
+<dialog id="upload" aria-labelledby="upload-title">
+  <div class="heading"><h2 id="upload-title">Compare your runs</h2><button class="close" aria-label="Close">×</button></div>
+  <p>Choose two graded files or paste rows. CSV, JSONL and JSON arrays work. Up to 10 MiB and 50,000 cases per run.</p>
+  <details class="explain"><summary>See the input format</summary>
+    <p>Each row needs a unique <code>id</code> and <code>passed</code> (true/false, 1/0 or pass/fail). Optional fields are <code>group</code>, <code>input</code> and <code>output</code>. Use the same IDs and grader in both runs.</p>
+    <pre>id,passed,group
+A1,true,Orders
+B2,false,Refunds</pre>
+    <button id="fill" class="btn">Fill with example files</button>
+  </details>
+  <div class="inputs">
+    <div><label for="left">Baseline</label><input type="file" id="left" accept=".csv,.jsonl,.json,.ndjson,.txt"><textarea id="a" aria-label="Baseline text" placeholder="Paste baseline rows" spellcheck="false"></textarea></div>
+    <div><label for="right">Candidate</label><input type="file" id="right" accept=".csv,.jsonl,.json,.ndjson,.txt"><textarea id="b" aria-label="Candidate text" placeholder="Paste candidate rows" spellcheck="false"></textarea></div>
+  </div>
+  <label class="opt"><input id="partial" type="checkbox">Compare matching IDs only and show excluded counts</label>
+  <div role="alert" id="error"></div>
+  <div class="dialogfoot"><button class="btn" id="clear">Clear inputs</button><button id="compare" class="btn primary">Run comparison</button></div>
+</dialog>
+
+<dialog id="save" aria-labelledby="save-title">
+  <div class="heading"><h2 id="save-title">Export report</h2><button class="close" aria-label="Close">×</button></div>
+  <p>Share the overall result at the selected traffic shift. These exports omit file names, case IDs, group names, prompts and outputs. Check that the totals are safe to share.</p>
+  <textarea id="report" readonly aria-label="Markdown report"></textarea>
+  <div class="dialogfoot"><button class="btn" id="json">Save JSON</button><button class="btn" id="png">Save PNG</button><button class="btn primary" id="copy">Copy Markdown</button></div>
+  <div id="saved" role="status"></div>
+</dialog>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="heading"><h2 id="guide-title">How EvalFlips works</h2><button class="close" aria-label="Close">×</button></div>
+  <h3>Start with two graded runs</h3>
+  <p>EvalFlips matches each test by ID. A regression is a pass that became a fail. A fix is a fail that became a pass. The ribbons show how many cases followed each path. Choose an outcome to see its cases below.</p>
+  <h3>Separate gains from regressions</h3>
+  <p>The pass-rate change in percentage points (pp) is 100 × (fixes − regressions) / paired cases. The negative flip rate is regressions divided by all paired cases.</p>
+  <p>The exact two-sided McNemar test asks how surprising the imbalance between fixes and regressions would be if both directions were equally likely. It assumes independent pairs. A large p-value does not prove equivalence. Rerun noisy evaluations.</p>
+  <h3>Stress the traffic mix</h3>
+  <p>Keep each group’s two pass rates fixed. Move up to the chosen share of all requests from groups with the biggest improvement to the group with the worst change. The result is the smallest possible change in overall pass rate within that budget.</p>
+  <p>The break-even point is the smallest shift that removes the observed gain. Actual traffic can differ. Small groups, correlated tests or a changed grader can make this scenario misleading.</p>
+  <a href="https://github.com/navdeepkaiml-hub/evalflips/blob/main/METHOD.md" target="_blank" rel="noopener noreferrer">Read the method and references</a>
+</dialog>
+</body>
+</html>
