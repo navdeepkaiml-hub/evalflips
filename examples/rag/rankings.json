@@ -1,0 +1,32 @@
+[
+  {
+    "id": "q-returns", "group": "Policies", "relevant": ["returns-policy"],
+    "baseline": ["help", "shipping", "returns-policy"],
+    "candidate": ["help", "shipping", "exchanges", "returns-policy"]
+  },
+  {
+    "id": "q-warranty", "group": "Policies", "relevant": ["warranty"],
+    "baseline": ["warranty", "terms"],
+    "candidate": ["terms", "warranty"]
+  },
+  {
+    "id": "q-refund", "group": "Policies", "relevant": ["refund-times"],
+    "baseline": ["returns-policy", "refund-times"],
+    "candidate": ["refund-times"]
+  },
+  {
+    "id": "q-tracking", "group": "Orders", "relevant": ["tracking", "tracking-faq"],
+    "baseline": ["delivery", "shipping"],
+    "candidate": ["delivery", "tracking-faq"]
+  },
+  {
+    "id": "q-cancel", "group": "Orders", "relevant": ["cancel-order"],
+    "baseline": ["help", "orders", "shipping", "cancel-order"],
+    "candidate": ["orders", "help", "cancel-order"]
+  },
+  {
+    "id": "q-delay", "group": "Orders", "relevant": ["delays"],
+    "baseline": ["tracking"],
+    "candidate": []
+  }
+]

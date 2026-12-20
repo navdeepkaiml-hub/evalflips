@@ -45,6 +45,10 @@ Traffic     Worst change -0.50 pp at up to 10.00% reassigned (fixed group rates)
             About 8.57% reassigned can erase the gain.
 ```
 
+### Compare RAG retrieval runs
+
+[Run the Hit@3 example](examples/rag/README.md) to turn two ranked lists of documents per query into paired grades. The new retriever improves from 3 to 4 hits across six queries, yet loses the returns policy from the top three. See which query regressed and try a CI rule that catches it. The example runs offline with synthetic data.
+
 ## Bring your own results
 
 Use CSV, JSONL (one object per line) or a JSON array. Formats can differ between runs. Examples are [baseline.csv](examples/baseline.csv) and [candidate.jsonl](examples/candidate.jsonl). The two files below also work as a minimal pair.
