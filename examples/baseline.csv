@@ -1,0 +1,101 @@
+id,passed,group,input,output
+ORD-001,true,Orders,"Can I change the quantity before my order ships?",Orders
+ORD-002,false,Orders,"Can I add another item to my purchase?",Shipping
+ORD-003,false,Orders,"I used the wrong size. Can I edit my order?",Shipping
+ORD-004,false,Orders,"Is it possible to split an order?",Shipping
+ORD-005,false,Orders,"Can you cancel just the second item?",Shipping
+ORD-006,false,Orders,"I need the invoice for my purchase.",Shipping
+ORD-007,false,Orders,"Can I combine my two orders?",Shipping
+ORD-008,false,Orders,"I ordered twice by accident.",Shipping
+ORD-009,false,Orders,"Synthetic orders ticket ORD-009",Shipping
+ORD-010,false,Orders,"Synthetic orders ticket ORD-010",Shipping
+ORD-011,false,Orders,"Synthetic orders ticket ORD-011",Shipping
+ORD-012,true,Orders,"Synthetic orders ticket ORD-012",Orders
+ORD-013,true,Orders,"Synthetic orders ticket ORD-013",Orders
+ORD-014,true,Orders,"Synthetic orders ticket ORD-014",Orders
+ORD-015,true,Orders,"Synthetic orders ticket ORD-015",Orders
+ORD-016,true,Orders,"Synthetic orders ticket ORD-016",Orders
+ORD-017,true,Orders,"Synthetic orders ticket ORD-017",Orders
+ORD-018,true,Orders,"Synthetic orders ticket ORD-018",Orders
+ORD-019,true,Orders,"Synthetic orders ticket ORD-019",Orders
+ORD-020,true,Orders,"Synthetic orders ticket ORD-020",Orders
+ORD-021,true,Orders,"Synthetic orders ticket ORD-021",Orders
+ORD-022,true,Orders,"Synthetic orders ticket ORD-022",Orders
+ORD-023,true,Orders,"Synthetic orders ticket ORD-023",Orders
+ORD-024,true,Orders,"Synthetic orders ticket ORD-024",Orders
+ORD-025,true,Orders,"Synthetic orders ticket ORD-025",Orders
+ORD-026,true,Orders,"Synthetic orders ticket ORD-026",Orders
+ORD-027,true,Orders,"Synthetic orders ticket ORD-027",Orders
+ORD-028,true,Orders,"Synthetic orders ticket ORD-028",Orders
+ORD-029,true,Orders,"Synthetic orders ticket ORD-029",Orders
+ORD-030,true,Orders,"Synthetic orders ticket ORD-030",Orders
+ORD-031,true,Orders,"Synthetic orders ticket ORD-031",Orders
+ORD-032,true,Orders,"Synthetic orders ticket ORD-032",Orders
+ORD-033,true,Orders,"Synthetic orders ticket ORD-033",Orders
+ORD-034,true,Orders,"Synthetic orders ticket ORD-034",Orders
+ORD-035,true,Orders,"Synthetic orders ticket ORD-035",Orders
+ORD-036,true,Orders,"Synthetic orders ticket ORD-036",Orders
+ORD-037,true,Orders,"Synthetic orders ticket ORD-037",Orders
+ORD-038,true,Orders,"Synthetic orders ticket ORD-038",Orders
+ORD-039,true,Orders,"Synthetic orders ticket ORD-039",Orders
+ORD-040,true,Orders,"Synthetic orders ticket ORD-040",Orders
+REF-001,true,Refunds,"I returned the item last week. Where is my money?",Refunds
+REF-002,true,Refunds,"Can you credit the card I used for the return?",Refunds
+REF-003,true,Refunds,"How long does reimbursement take?",Refunds
+REF-004,true,Refunds,"My return was accepted but I still see the charge.",Refunds
+REF-005,true,Refunds,"I sent both back and got money for only one.",Refunds
+REF-006,false,Refunds,"Synthetic refunds ticket REF-006",Orders
+REF-007,false,Refunds,"Synthetic refunds ticket REF-007",Orders
+REF-008,true,Refunds,"Synthetic refunds ticket REF-008",Refunds
+REF-009,true,Refunds,"Synthetic refunds ticket REF-009",Refunds
+REF-010,true,Refunds,"Synthetic refunds ticket REF-010",Refunds
+REF-011,true,Refunds,"Synthetic refunds ticket REF-011",Refunds
+REF-012,true,Refunds,"Synthetic refunds ticket REF-012",Refunds
+REF-013,true,Refunds,"Synthetic refunds ticket REF-013",Refunds
+REF-014,true,Refunds,"Synthetic refunds ticket REF-014",Refunds
+REF-015,true,Refunds,"Synthetic refunds ticket REF-015",Refunds
+REF-016,true,Refunds,"Synthetic refunds ticket REF-016",Refunds
+REF-017,true,Refunds,"Synthetic refunds ticket REF-017",Refunds
+REF-018,true,Refunds,"Synthetic refunds ticket REF-018",Refunds
+REF-019,true,Refunds,"Synthetic refunds ticket REF-019",Refunds
+REF-020,true,Refunds,"Synthetic refunds ticket REF-020",Refunds
+ACC-001,true,Account,"How do I update the email on my account?",Account
+ACC-002,false,Account,"Where can I change my display name?",Orders
+ACC-003,false,Account,"How do I update my phone number?",Orders
+ACC-004,false,Account,"Synthetic account ticket ACC-004",Orders
+ACC-005,false,Account,"Synthetic account ticket ACC-005",Orders
+ACC-006,true,Account,"Synthetic account ticket ACC-006",Account
+ACC-007,true,Account,"Synthetic account ticket ACC-007",Account
+ACC-008,true,Account,"Synthetic account ticket ACC-008",Account
+ACC-009,true,Account,"Synthetic account ticket ACC-009",Account
+ACC-010,true,Account,"Synthetic account ticket ACC-010",Account
+ACC-011,true,Account,"Synthetic account ticket ACC-011",Account
+ACC-012,true,Account,"Synthetic account ticket ACC-012",Account
+ACC-013,true,Account,"Synthetic account ticket ACC-013",Account
+ACC-014,true,Account,"Synthetic account ticket ACC-014",Account
+ACC-015,true,Account,"Synthetic account ticket ACC-015",Account
+ACC-016,true,Account,"Synthetic account ticket ACC-016",Account
+ACC-017,true,Account,"Synthetic account ticket ACC-017",Account
+ACC-018,true,Account,"Synthetic account ticket ACC-018",Account
+ACC-019,true,Account,"Synthetic account ticket ACC-019",Account
+ACC-020,true,Account,"Synthetic account ticket ACC-020",Account
+ACC-021,true,Account,"Synthetic account ticket ACC-021",Account
+ACC-022,true,Account,"Synthetic account ticket ACC-022",Account
+ACC-023,true,Account,"Synthetic account ticket ACC-023",Account
+ACC-024,true,Account,"Synthetic account ticket ACC-024",Account
+ACC-025,true,Account,"Synthetic account ticket ACC-025",Account
+SHP-001,false,Shipping,"When will my package arrive?",Orders
+SHP-002,false,Shipping,"Synthetic shipping ticket SHP-002",Orders
+SHP-003,true,Shipping,"Synthetic shipping ticket SHP-003",Shipping
+SHP-004,true,Shipping,"Synthetic shipping ticket SHP-004",Shipping
+SHP-005,true,Shipping,"Synthetic shipping ticket SHP-005",Shipping
+SHP-006,true,Shipping,"Synthetic shipping ticket SHP-006",Shipping
+SHP-007,true,Shipping,"Synthetic shipping ticket SHP-007",Shipping
+SHP-008,true,Shipping,"Synthetic shipping ticket SHP-008",Shipping
+SHP-009,true,Shipping,"Synthetic shipping ticket SHP-009",Shipping
+SHP-010,true,Shipping,"Synthetic shipping ticket SHP-010",Shipping
+SHP-011,true,Shipping,"Synthetic shipping ticket SHP-011",Shipping
+SHP-012,true,Shipping,"Synthetic shipping ticket SHP-012",Shipping
+SHP-013,true,Shipping,"Synthetic shipping ticket SHP-013",Shipping
+SHP-014,true,Shipping,"Synthetic shipping ticket SHP-014",Shipping
+SHP-015,true,Shipping,"Synthetic shipping ticket SHP-015",Shipping
