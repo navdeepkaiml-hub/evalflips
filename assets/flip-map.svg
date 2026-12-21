@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 424" width="1100" height="424" role="img" aria-labelledby="title desc">
+  <title id="title">The pass rate rose, but seven tickets regressed</title>
+  <desc id="desc">Each square represents one of 100 synthetic support tickets. Ten newly correct predictions and seven new errors moved the pass rate from 82% to 85%.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#111426"/><stop offset=".58" stop-color="#1d1d40"/><stop offset="1" stop-color="#32306c"/>
+    </linearGradient>
+    <rect id="kept" width="27" height="27" rx="7" fill="#9892ff"/>
+    <rect id="failed" x="1.5" y="1.5" width="24" height="24" rx="5.5" fill="none" stroke="#858aa9" stroke-width="3"/>
+    <g id="fixed">
+      <rect width="27" height="27" rx="7" fill="#53ebc5"/>
+      <path d="M7 13.5h13M13.5 7v13" stroke="#0c3440" stroke-width="3.3" stroke-linecap="round"/>
+    </g>
+    <g id="regressed">
+      <rect width="27" height="27" rx="7" fill="#ff929b"/>
+      <path d="M7 13.5h13" stroke="#491d32" stroke-width="3.3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#f9f9ff}
+    .eyebrow{font-size:20px;font-weight:700;letter-spacing:2.2px;fill:#c1c3f3}
+    .score{font-size:98px;font-weight:700;letter-spacing:-5px}
+    .key{font-size:28px}
+    @media (prefers-reduced-motion: no-preference) {
+      .flip{transform-box:fill-box;transform-origin:center;animation:turn 7s ease-in-out 3}
+      .plus{animation:shine 7s .7s ease-in-out 3}
+      .minus{animation:shine 7s 3.6s ease-in-out 3}
+    }
+    @keyframes turn{0%,14%,100%{transform:scale(1)}5%{transform:scale(.28,1)}10%{transform:scale(1.13)}}
+    @keyframes shine{0%,28%,100%{opacity:0}6%,22%{opacity:1}}
+  </style>
+  <rect width="1100" height="424" rx="26" fill="url(#bg)"/>
+  <g transform="translate(52 0)">
+    <text class="eyebrow" y="66">PASS RATE  /  100 SYNTHETIC TICKETS</text>
+    <text class="score" x="-3" y="177">82%</text>
+    <path d="M226 141h69m-22-22 22 22-22 22" fill="none" stroke="#a9a8db" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="score" x="335" y="177">85%</text>
+    <path d="M0 218h576" stroke="#44446a" stroke-width="2"/>
+    <rect class="plus" x="-13" y="248" width="260" height="56" rx="12" opacity="0" fill="#234349"/>
+    <rect class="minus" x="267" y="248" width="298" height="56" rx="12" opacity="0" fill="#492b46"/>
+    <use xlink:href="#fixed" y="262"/><text class="key" x="43" y="285"><tspan font-weight="bold">10</tspan> fixes</text>
+    <use xlink:href="#regressed" x="280" y="262"/><text class="key" x="323" y="285"><tspan font-weight="bold">7</tspan> regressions</text>
+    <use xlink:href="#kept" y="332"/><text class="key" x="43" y="355"><tspan font-weight="bold">75</tspan> still pass</text>
+    <use xlink:href="#failed" x="280" y="332"/><text class="key" x="323" y="355"><tspan font-weight="bold">8</tspan> still fail</text>
+  </g>
+  <!-- Each tile is one paired case. Read left to right, then top to bottom. -->
+  <g transform="translate(708 46)">
+    <use xlink:href="#kept" x="0" y="0"/>
+    <use xlink:href="#kept" x="34" y="0"/>
+    <use xlink:href="#kept" x="68" y="0"/>
+    <use xlink:href="#kept" x="102" y="0"/>
+    <use xlink:href="#kept" x="136" y="0"/>
+    <use xlink:href="#kept" x="170" y="0"/>
+    <use xlink:href="#kept" x="204" y="0"/>
+    <use xlink:href="#kept" x="238" y="0"/>
+    <use xlink:href="#kept" x="272" y="0"/>
+    <use xlink:href="#kept" x="306" y="0"/>
+    <use xlink:href="#kept" x="0" y="34"/>
+    <use xlink:href="#kept" x="34" y="34"/>
+    <use xlink:href="#kept" x="68" y="34"/>
+    <use xlink:href="#kept" x="102" y="34"/>
+    <use xlink:href="#kept" x="136" y="34"/>
+    <use xlink:href="#kept" x="170" y="34"/>
+    <use xlink:href="#kept" x="204" y="34"/>
+    <use xlink:href="#kept" x="238" y="34"/>
+    <use xlink:href="#kept" x="272" y="34"/>
+    <use xlink:href="#kept" x="306" y="34"/>
+    <use xlink:href="#kept" x="0" y="68"/>
+    <use xlink:href="#kept" x="34" y="68"/>
+    <use xlink:href="#kept" x="68" y="68"/>
+    <use xlink:href="#kept" x="102" y="68"/>
+    <use xlink:href="#kept" x="136" y="68"/>
+    <use xlink:href="#kept" x="170" y="68"/>
+    <use xlink:href="#kept" x="204" y="68"/>
+    <use xlink:href="#kept" x="238" y="68"/>
+    <use xlink:href="#kept" x="272" y="68"/>
+    <use xlink:href="#kept" x="306" y="68"/>
+    <use xlink:href="#kept" x="0" y="102"/>
+    <use xlink:href="#kept" x="34" y="102"/>
+    <use xlink:href="#kept" x="68" y="102"/>
+    <use xlink:href="#kept" x="102" y="102"/>
+    <use xlink:href="#kept" x="136" y="102"/>
+    <use xlink:href="#kept" x="170" y="102"/>
+    <use xlink:href="#kept" x="204" y="102"/>
+    <use xlink:href="#kept" x="238" y="102"/>
+    <use xlink:href="#kept" x="272" y="102"/>
+    <use xlink:href="#kept" x="306" y="102"/>
+    <use xlink:href="#kept" x="0" y="136"/>
+    <use xlink:href="#kept" x="34" y="136"/>
+    <use xlink:href="#kept" x="68" y="136"/>
+    <use xlink:href="#kept" x="102" y="136"/>
+    <use xlink:href="#kept" x="136" y="136"/>
+    <use xlink:href="#kept" x="170" y="136"/>
+    <use xlink:href="#kept" x="204" y="136"/>
+    <use xlink:href="#kept" x="238" y="136"/>
+    <use xlink:href="#kept" x="272" y="136"/>
+    <use xlink:href="#kept" x="306" y="136"/>
+    <use xlink:href="#kept" x="0" y="170"/>
+    <use xlink:href="#kept" x="34" y="170"/>
+    <use xlink:href="#kept" x="68" y="170"/>
+    <use xlink:href="#kept" x="102" y="170"/>
+    <use xlink:href="#kept" x="136" y="170"/>
+    <use xlink:href="#kept" x="170" y="170"/>
+    <use xlink:href="#kept" x="204" y="170"/>
+    <use xlink:href="#kept" x="238" y="170"/>
+    <use xlink:href="#kept" x="272" y="170"/>
+    <use xlink:href="#kept" x="306" y="170"/>
+    <use xlink:href="#kept" x="0" y="204"/>
+    <use xlink:href="#kept" x="34" y="204"/>
+    <use xlink:href="#kept" x="68" y="204"/>
+    <use xlink:href="#kept" x="102" y="204"/>
+    <use xlink:href="#kept" x="136" y="204"/>
+    <use xlink:href="#kept" x="170" y="204"/>
+    <use xlink:href="#kept" x="204" y="204"/>
+    <use xlink:href="#kept" x="238" y="204"/>
+    <use xlink:href="#kept" x="272" y="204"/>
+    <use xlink:href="#kept" x="306" y="204"/>
+    <use xlink:href="#kept" x="0" y="238"/>
+    <use xlink:href="#kept" x="34" y="238"/>
+    <use xlink:href="#kept" x="68" y="238"/>
+    <use xlink:href="#kept" x="102" y="238"/>
+    <use xlink:href="#kept" x="136" y="238"/>
+    <use xlink:href="#fixed" x="170" y="238" class="flip" style="animation-delay:0.60s"/>
+    <use xlink:href="#fixed" x="204" y="238" class="flip" style="animation-delay:0.70s"/>
+    <use xlink:href="#fixed" x="238" y="238" class="flip" style="animation-delay:0.80s"/>
+    <use xlink:href="#fixed" x="272" y="238" class="flip" style="animation-delay:0.90s"/>
+    <use xlink:href="#fixed" x="306" y="238" class="flip" style="animation-delay:1.00s"/>
+    <use xlink:href="#fixed" x="0" y="272" class="flip" style="animation-delay:1.10s"/>
+    <use xlink:href="#fixed" x="34" y="272" class="flip" style="animation-delay:1.20s"/>
+    <use xlink:href="#fixed" x="68" y="272" class="flip" style="animation-delay:1.30s"/>
+    <use xlink:href="#fixed" x="102" y="272" class="flip" style="animation-delay:1.40s"/>
+    <use xlink:href="#fixed" x="136" y="272" class="flip" style="animation-delay:1.50s"/>
+    <use xlink:href="#regressed" x="170" y="272" class="flip" style="animation-delay:3.60s"/>
+    <use xlink:href="#regressed" x="204" y="272" class="flip" style="animation-delay:3.72s"/>
+    <use xlink:href="#regressed" x="238" y="272" class="flip" style="animation-delay:3.84s"/>
+    <use xlink:href="#regressed" x="272" y="272" class="flip" style="animation-delay:3.96s"/>
+    <use xlink:href="#regressed" x="306" y="272" class="flip" style="animation-delay:4.08s"/>
+    <use xlink:href="#regressed" x="0" y="306" class="flip" style="animation-delay:4.20s"/>
+    <use xlink:href="#regressed" x="34" y="306" class="flip" style="animation-delay:4.32s"/>
+    <use xlink:href="#failed" x="68" y="306"/>
+    <use xlink:href="#failed" x="102" y="306"/>
+    <use xlink:href="#failed" x="136" y="306"/>
+    <use xlink:href="#failed" x="170" y="306"/>
+    <use xlink:href="#failed" x="204" y="306"/>
+    <use xlink:href="#failed" x="238" y="306"/>
+    <use xlink:href="#failed" x="272" y="306"/>
+    <use xlink:href="#failed" x="306" y="306"/>
+  </g>
+</svg>
