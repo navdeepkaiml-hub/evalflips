@@ -1,0 +1,8 @@
+{
+  "tests": [
+    {"nodeid": "tests/test_auth.py::test_login_ok", "outcome": "passed"},
+    {"nodeid": "tests/test_auth.py::test_login_bad_password", "outcome": "passed"},
+    {"nodeid": "tests/test_cart.py::test_apply_coupon", "outcome": "passed"},
+    {"nodeid": "tests/test_cart.py::test_empty_cart_total", "outcome": "skipped"}
+  ]
+}
