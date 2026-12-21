@@ -120,23 +120,23 @@
     <use xlink:href="#kept" x="68" y="238"/>
     <use xlink:href="#kept" x="102" y="238"/>
     <use xlink:href="#kept" x="136" y="238"/>
-    <use xlink:href="#fixed" x="170" y="238" class="flip" style="animation-delay:0.60s"/>
-    <use xlink:href="#fixed" x="204" y="238" class="flip" style="animation-delay:0.70s"/>
-    <use xlink:href="#fixed" x="238" y="238" class="flip" style="animation-delay:0.80s"/>
-    <use xlink:href="#fixed" x="272" y="238" class="flip" style="animation-delay:0.90s"/>
-    <use xlink:href="#fixed" x="306" y="238" class="flip" style="animation-delay:1.00s"/>
-    <use xlink:href="#fixed" x="0" y="272" class="flip" style="animation-delay:1.10s"/>
-    <use xlink:href="#fixed" x="34" y="272" class="flip" style="animation-delay:1.20s"/>
-    <use xlink:href="#fixed" x="68" y="272" class="flip" style="animation-delay:1.30s"/>
-    <use xlink:href="#fixed" x="102" y="272" class="flip" style="animation-delay:1.40s"/>
-    <use xlink:href="#fixed" x="136" y="272" class="flip" style="animation-delay:1.50s"/>
-    <use xlink:href="#regressed" x="170" y="272" class="flip" style="animation-delay:3.60s"/>
-    <use xlink:href="#regressed" x="204" y="272" class="flip" style="animation-delay:3.72s"/>
-    <use xlink:href="#regressed" x="238" y="272" class="flip" style="animation-delay:3.84s"/>
-    <use xlink:href="#regressed" x="272" y="272" class="flip" style="animation-delay:3.96s"/>
-    <use xlink:href="#regressed" x="306" y="272" class="flip" style="animation-delay:4.08s"/>
-    <use xlink:href="#regressed" x="0" y="306" class="flip" style="animation-delay:4.20s"/>
-    <use xlink:href="#regressed" x="34" y="306" class="flip" style="animation-delay:4.32s"/>
+    <g transform="translate(170 238)"><use xlink:href="#fixed" class="flip" style="animation-delay:0.60s"/></g>
+    <g transform="translate(204 238)"><use xlink:href="#fixed" class="flip" style="animation-delay:0.70s"/></g>
+    <g transform="translate(238 238)"><use xlink:href="#fixed" class="flip" style="animation-delay:0.80s"/></g>
+    <g transform="translate(272 238)"><use xlink:href="#fixed" class="flip" style="animation-delay:0.90s"/></g>
+    <g transform="translate(306 238)"><use xlink:href="#fixed" class="flip" style="animation-delay:1.00s"/></g>
+    <g transform="translate(0 272)"><use xlink:href="#fixed" class="flip" style="animation-delay:1.10s"/></g>
+    <g transform="translate(34 272)"><use xlink:href="#fixed" class="flip" style="animation-delay:1.20s"/></g>
+    <g transform="translate(68 272)"><use xlink:href="#fixed" class="flip" style="animation-delay:1.30s"/></g>
+    <g transform="translate(102 272)"><use xlink:href="#fixed" class="flip" style="animation-delay:1.40s"/></g>
+    <g transform="translate(136 272)"><use xlink:href="#fixed" class="flip" style="animation-delay:1.50s"/></g>
+    <g transform="translate(170 272)"><use xlink:href="#regressed" class="flip" style="animation-delay:3.60s"/></g>
+    <g transform="translate(204 272)"><use xlink:href="#regressed" class="flip" style="animation-delay:3.72s"/></g>
+    <g transform="translate(238 272)"><use xlink:href="#regressed" class="flip" style="animation-delay:3.84s"/></g>
+    <g transform="translate(272 272)"><use xlink:href="#regressed" class="flip" style="animation-delay:3.96s"/></g>
+    <g transform="translate(306 272)"><use xlink:href="#regressed" class="flip" style="animation-delay:4.08s"/></g>
+    <g transform="translate(0 306)"><use xlink:href="#regressed" class="flip" style="animation-delay:4.20s"/></g>
+    <g transform="translate(34 306)"><use xlink:href="#regressed" class="flip" style="animation-delay:4.32s"/></g>
     <use xlink:href="#failed" x="68" y="306"/>
     <use xlink:href="#failed" x="102" y="306"/>
     <use xlink:href="#failed" x="136" y="306"/>
