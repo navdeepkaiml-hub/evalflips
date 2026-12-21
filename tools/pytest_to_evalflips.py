@@ -25,9 +25,10 @@ def convert_report(report: dict[str, Any]) -> list[dict[str, Any]]:
     for entry in tests:
         if not isinstance(entry, dict):
             raise ValueError("Each entry in 'tests' must be an object.")
-        nodeid = str(entry.get("nodeid", "")).strip()
-        if not nodeid:
-            raise ValueError("Test entry is missing a non-empty 'nodeid'.")
+        nodeid = entry.get("nodeid")
+        if not isinstance(nodeid, str) or not nodeid.strip():
+            raise ValueError("Expected a non-empty string 'nodeid'.")
+        nodeid = nodeid.strip()
         if nodeid in seen_ids:
             raise ValueError(f"Duplicate test id found: {nodeid}")
         seen_ids.add(nodeid)
@@ -66,7 +67,11 @@ def main(argv: list[str]) -> int:
     if out_arg == "-":
         sys.stdout.write(payload)
     else:
-        Path(out_arg).write_text(payload, encoding="utf-8")
+        out_path = Path(out_arg)
+        if out_path.exists() and out_path.samefile(in_path):
+            sys.stderr.write("Input and output must be different files.\n")
+            return 2
+        out_path.write_text(payload, encoding="utf-8")
     return 0
 
 
